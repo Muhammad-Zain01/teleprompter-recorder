@@ -39,7 +39,9 @@ struct RecordingStatus {
 
     /// Recorded time, without the pauses.
     var timeText: String {
-        let total = recorder.isBusy ? Int(capture.recordedSeconds) : 0
+        // Until the recording really starts, the camera still holds the last take's time.
+        let hasStarted = recorder.isBusy && (capture.phase != .idle || recorder.isFinishing)
+        let total = hasStarted ? Int(capture.recordedSeconds) : 0
         return String(format: "%02d:%02d", total / 60, total % 60)
     }
 

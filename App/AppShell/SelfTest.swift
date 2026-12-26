@@ -238,7 +238,7 @@ enum SelfTest {
             await waitFor { app.capture.phase == .recording }
             check("H7 the old take stays while you record again",
                   recorder.retakingTakeID == last.id && video(last) == oldVideo)
-            await wait(1)
+            await wait(1.4)
             recorder.stop()
             await waitFor { !recorder.isBusy }
             check("H7 Retake replaces the take: same number, name and best mark",
@@ -253,6 +253,9 @@ enum SelfTest {
             app.settings.value.countdownSeconds = 2
             recorder.retake()
             await waitFor { recorder.countdownRemaining != nil }
+            check("H5 the timer is at zero during the countdown, not at the last take's time",
+                  app.capture.recordedSeconds >= 1 && RecordingStatus(app: app).timeText == "00:00",
+                  RecordingStatus(app: app).timeText)
             recorder.stop()
             await waitFor { !recorder.isBusy }
             app.settings.value.countdownSeconds = 0
