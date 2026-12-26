@@ -189,7 +189,7 @@ enum SelfTest {
             library.addSections(from: Outline.parse(Self.outline))
             check("B3 pasted outline made 3 sections", topic.activeSections.map(\.title) == ["Hook", "Problem", "Example"])
             check("B4 auto-save writes outline.md", library.saveNow()
-                && ((try? String(contentsOf: library.current!.outlineFile, encoding: .utf8))?.contains("## Problem") ?? false))
+                && (library.current.flatMap { try? String(contentsOf: $0.outlineFile, encoding: .utf8) })?.contains("## Problem") == true)
 
             var recorded = true
             for section in topic.activeSections {

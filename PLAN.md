@@ -3,21 +3,13 @@
 A personal, offline Mac app. You write bullet points, read them from a teleprompter at the notch, record one section at a time, and export numbered video files.
 
 **Status:** Phases 1–8 are built. Added on your request: a light design, a new sidebar with recording controls, cutting, trimming and renaming takes, a save-folder bar on Topics, the app logo, a start delay for moving text, Retake that replaces the take, and simpler screens. The design gallery screen was removed. The core tests and the self-test (simulated camera) pass. Tests with your real camera, microphone, screens and hands are **not done yet**.
-**Next:** run the hands-on tests in the README, starting with pause and resume. A phase is only finished when those pass.
+**Next:** run the hands-on tests in [docs/testing.md](docs/testing.md), starting with pause and resume. A phase is only finished when those pass.
 
 ---
 
 ## 1. Working rules
 
-1. Build one phase at a time. Stop, give you test steps, and wait for your OK.
-2. Never delete or replace a recording without your confirmation. **Retake** is the one exception you asked for: pressing it is the confirmation, and the old video goes to the Trash.
-3. Add nothing that processes your audio.
-4. No cloud, accounts, payments, analytics, AI or paid libraries.
-5. Always say what was tested and what was not. A successful build does not prove that recording works.
-6. Report progress with feature IDs (A1, H3, K4).
-7. If a feature is not possible, explain why and suggest an option before changing it.
-8. Original code and design only.
-9. Keep the design simple until Phase 8. All styling lives in the theme file from the start.
+These now have their own files: the goal and the promises are in [spec.md](spec.md), and how we work is in [process.md](process.md).
 
 ---
 
@@ -97,8 +89,12 @@ Code lives here, separate from the BitFlow website. Your videos live in `~/Movie
 
 ```
 /Volumes/Code/Github/TeleprompterRecorder/
-├── PLAN.md
-├── README.md                        how to use and test
+├── README.md                        how to use it
+├── spec.md                          the goal and what the product is
+├── process.md                       how we work, and the checks before every commit
+├── PLAN.md                          this file: design, choices and progress
+├── docs/                            development guide, hands-on tests, pictures
+├── scripts/                         check.sh runs all checks, make-dmg.sh builds the installer
 ├── TeleprompterRecorder.xcodeproj   new files in App/ are picked up automatically
 ├── App/
 │   ├── TeleprompterRecorderApp.swift, AppDelegate.swift
@@ -339,8 +335,7 @@ The logs could not show which of the first two blocked you, so both were fixed. 
 
 ## 10. Not in Version 1
 
-- **V2:** screen recording with a separate camera file (must exclude the app's own windows, and be tested), joining best takes, cropped 9:16 export, presentation clicker support.
-- **V3:** voice-following teleprompter, automatic subtitles, AI bullet points.
+See **Where we go next** in [spec.md](spec.md#where-we-go-next).
 
 ---
 

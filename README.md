@@ -1,183 +1,202 @@
+<div align="center">
+
+<img src="docs/images/logo.png" width="112" alt="Teleprompter Recorder logo">
+
 # Teleprompter Recorder
 
-A personal, offline Mac app: read your bullet points from a teleprompter near the camera, record one section at a time, and export numbered videos.
+**Read your script right next to the camera. Record one section at a time.**
 
-The plan and progress are in [PLAN.md](PLAN.md). Needs macOS 26 or later and Xcode 26.2.
+A free, offline teleprompter and video recorder for Mac.
 
-## Run it
+![macOS 26+](https://img.shields.io/badge/macOS-26%2B-1f1f1f?style=flat-square&logo=apple&logoColor=white)
+![Swift 6](https://img.shields.io/badge/Swift-6-f05138?style=flat-square&logo=swift&logoColor=white)
+![Works offline](https://img.shields.io/badge/works-offline-3d8b5f?style=flat-square)
+![No outside libraries](https://img.shields.io/badge/outside_libraries-none-e9a845?style=flat-square)
 
-Open `TeleprompterRecorder.xcodeproj` in Xcode, check that the destination is **My Mac**, and press **⌘R**.
+[Features](#features) · [Install](#install) · [Your first video](#your-first-video) · [Shortcuts](#shortcuts) · [Development](#development)
 
-## Install it
+<br>
+
+<img src="docs/images/hero.jpg" alt="The teleprompter at the top of the screen, above the Record screen with its takes">
+
+<sub>Real screens, with the app's mascot in place of a camera picture.</sub>
+
+</div>
+
+## Why
+
+Reading notes next to your screen makes your eyes wander, and one mistake can ruin a long recording. This app puts your words beside the camera and splits the video into short sections. Record each one until you like it, then export the best takes as numbered files, ready for your video editor.
+
+## Features
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/images/teleprompter.jpg" alt="The teleprompter with its controls showing">
+<h3>A teleprompter at the notch</h3>
+Your script sits just under the camera, so you look at your viewers. Use still bullets or moving text, or drag the panel anywhere, on any screen. It never appears in your camera video.
+</td>
+<td width="50%" valign="top">
+<img src="docs/images/start-delay.jpg" alt="The movement settings, with a 2 second wait before moving">
+<h3>Time to read the first line</h3>
+Moving text waits before it starts, so the first line doesn't slip away. Set the wait from 0 to 10 seconds, and change the speed while you read.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/images/retake.jpg" alt="The recording controls after a retake">
+<h3>One-press retakes</h3>
+Made a mistake? Press <b>Retake</b>. The new video replaces the old one, which goes to the Trash. Pause and resume as often as you like and still get one file.
+</td>
+<td width="50%" valign="top">
+<img src="docs/images/editor.jpg" alt="The Editor with sections, script and takes">
+<h3>Best takes, numbered for you</h3>
+Star the best take of each section and press <b>Export best takes</b>. You get <code>01-opening.mov</code>, <code>02-problem.mov</code> and so on, in your script's order.
+</td>
+</tr>
+</table>
+
+**Also included**
+
+- **Cut and trim:** remove mistakes from the middle or the ends of a take.
+- **Floating camera preview:** rounded, square or circle, over any app.
+- **Global shortcuts:** control everything while another app is in front.
+- **Honest sound:** the app adds no filters, noise removal or volume changes. Lossless audio is available.
+- **Safety nets:** low disk space warnings, a question before quitting, and recovery of a recording after a crash.
+- **Private:** no account, no tracking and no internet connection. Everything stays in a folder you choose.
+
+## Install
+
+You need **macOS 26** or later and **Xcode 26.2** or later. There is no ready-made download yet, so you build it once:
 
 ```bash
+git clone https://github.com/Muhammad-Zain01/teleprompter-recorder.git
+cd teleprompter-recorder
 sh scripts/make-dmg.sh
+open dist/TeleprompterRecorder-0.1.dmg
 ```
 
-This makes `dist/TeleprompterRecorder-0.1.dmg`. Open it and drag **Teleprompter Recorder** onto **Applications**. To update, quit the app, run the script again, and drag the new copy over the old one. Your topics, videos and settings are stored outside the app, so they stay.
+Drag **Teleprompter Recorder** onto **Applications**, open it, and allow the camera and microphone.
 
-The app is signed **to run locally** and is not notarized by Apple, so macOS is likely to block it on another Mac. See **Signing** below. Until you sign with an Apple ID, macOS may ask for camera and microphone access again after an update.
+<details>
+<summary><b>Updating, and using it on another Mac</b></summary>
 
-## Use it
+<br>
 
-1. **Topics:** press **New topic** and name it.
-2. **Editor:** press **Paste outline** (each `## Heading` becomes a section), or **Add section** and type your bullets. It saves by itself.
-3. **Record:** pick a section. Check the **Camera**, **Sound** and **Text** tabs.
-4. Press the red button to record, and again to stop and save. Next to it are **Pause** / **Resume**, **Retake** and **Next** (stop, save and go to the next section).
-5. **Takes:** play them and press the star on the best one. The scissors button cuts and trims. The **⋯** menu has **Retake**, **Rename…**, **Show in Finder** and **Delete…**.
-6. **Editor:** press **Export best takes**. Your numbered files are in the topic's `final/export-01/` folder.
+**To update:** quit the app, run `git pull` and the script again, and drag the new copy over the old one. Your topics, videos and settings are stored outside the app, so they stay. macOS may ask for camera and microphone access again. [Signing with a free Apple ID](docs/development.md#signing-do-this-once) avoids that.
 
-With no topic open, recordings are saved in `_Test recordings/`.
+**On another Mac:** the app is signed to run locally and is not notarized by Apple, so macOS is likely to block a copy you send to someone. Building it on that Mac avoids this.
 
-**Retake** records the current take again, so you never have to delete it yourself. When you stop, the new video takes the old one's place, with the same number, name and best mark, and the old video goes to the Trash. Press it while recording to drop that try and start over. If a retake ends on its own (an unplugged camera, a full disk, sleep), nothing is replaced and both videos are kept. The red button always makes a new take.
+</details>
 
-**Where files go:** the Topics screen shows the save folder. Press **Change…** to pick another one (also in **Settings → General**). Each new topic makes a folder with its own name there:
+## Your first video
+
+1. **Make a topic.** On **Topics**, press **New topic**. One topic is one video.
+2. **Add your script.** In the **Editor**, press **Paste outline**. Each `## Heading` becomes a section:
+
+   ```markdown
+   ## Opening
+   - Most demos fail on real data
+   - Here is why
+
+   ## Problem
+   - Search returns the wrong page
+   ```
+
+3. **Record a section.** On **Record**, pick a section, show the teleprompter and press the red button. Press it again to stop and save.
+4. **Not happy?** Press **Retake**. **Next** saves and moves to the next section.
+5. **Export.** Star your best takes, then press **Export best takes** in the Editor.
+
+## Good to know
+
+<details>
+<summary><b>How Retake works</b></summary>
+
+<br>
+
+- When you stop, the new video takes the old one's place, with the same number, name and star. The old video goes to the Trash.
+- Press it while recording to drop that try and start over.
+- If a retake ends on its own (an unplugged camera, a full disk, sleep), nothing is replaced and both videos are kept.
+- The red button always makes a new take.
+
+</details>
+
+<details>
+<summary><b>Teleprompter controls</b></summary>
+
+<br>
+
+- Scroll with the mouse wheel or trackpad, or drag the scrollbar on the right.
+- Point at the panel to see its buttons, the opacity slider, and the speed slider for moving text. Opacity fades the background; the words stay solid.
+- Change the start delay with **Wait before moving**, in **Record → Text** or **Settings → Teleprompter**. Carrying on from the middle does not wait again.
+- Screen recorders and video calls that show your whole screen may show the teleprompter.
+
+</details>
+
+<details>
+<summary><b>Cutting and trimming a take</b></summary>
+
+<br>
+
+1. Press the scissors on a take.
+2. Press **Cut** (C) where the mistake starts and where it ends.
+3. Click that part and press **Remove part** (Delete). **Put part back** undoes it.
+4. Drag the yellow handles to trim the ends. Space plays what you keep.
+5. Press **Save**. After you confirm, it replaces the take's video, and the old one goes to the Trash.
+
+</details>
+
+<details>
+<summary><b>Where your files are</b></summary>
+
+<br>
+
+Each topic is a normal folder. Pick where they go on the **Topics** screen or in **Settings → General**.
 
 ```text
 Your save folder/
   RAG Part 1/
-    takes/        01-hook_take-01.mov, Calm intro.mov, …
-    final/        export-01/01-hook.mov, …
-    outline.md    topic.json
+    takes/        01-opening_take-01.mov, …
+    final/        export-01/01-opening.mov, …
+    outline.md    a readable copy of your script
+    topic.json    the app's own data
 ```
 
-**Sidebar:** your topics are listed under **Your topics** (press **+** for a new one). On Topics and Editor, the card at the bottom records, pauses and resumes, and shows or hides the teleprompter and the floating camera. On Record, those buttons are on the screen itself.
+With no topic open, recordings are saved in `_Test recordings/`.
 
-**Time to read the first line:** moving text waits **2 seconds** before it starts. Change it with **Wait before moving** (0 to 10 seconds) in **Record → Text** or **Settings → Teleprompter**. The panel shows "Moves in 2" while it waits. Pausing and carrying on from the middle does not wait again.
-
-**Teleprompter:** scroll the text with the mouse wheel or trackpad, or drag the scrollbar on the right. Point at the panel to get the **opacity** slider (and the speed slider for moving text). Opacity fades the black background; the words stay solid.
-
-**Cut and trim:** to remove a mistake, press **Cut** (C) where it starts and where it ends, click that part, and press **Remove part** (Delete). **Put part back** undoes it. Drag the yellow handles to trim the ends. Space plays what you keep. **Save** asks first, then **replaces** the take's video. It keeps its name and best mark, and the old video goes to the Trash. The video is written again at the same size and data rate, so removed pieces are really gone from the file.
+</details>
 
 ## Shortcuts
 
-They work while another app is in front, whenever a topic is open, the teleprompter is showing or you are recording. Change or test them in **Settings → Shortcuts**.
+They work while another app is in front. Change or test them in **Settings → Shortcuts**.
 
 | Action | Shortcut |
 |---|---|
-| Start or stop recording | ⌃⌥⌘R |
-| Pause or resume recording | ⌃⌥⌘P |
-| Play or pause text (moving mode) | ⌃⌥⌘Space |
-| Next or previous bullet | ⌃⌥⌘↓ / ↑ |
-| Faster or slower text | ⌃⌥⌘] / [ |
-| Next or previous section | ⌃⌥⌘→ / ← |
-| Show or hide teleprompter | ⌃⌥⌘H |
-| Lock or unlock click-through | ⌃⌥⌘L |
+| Start or stop recording | <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>R</kbd> |
+| Pause or resume recording | <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>P</kbd> |
+| Play or pause moving text | <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>Space</kbd> |
+| Next or previous bullet | <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>↓</kbd> / <kbd>↑</kbd> |
+| Faster or slower text | <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>]</kbd> / <kbd>[</kbd> |
+| Next or previous section | <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>→</kbd> / <kbd>←</kbd> |
+| Show or hide the teleprompter | <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>H</kbd> |
+| Let clicks pass through it | <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>L</kbd> |
 
-## Hands-on tests
+## Project status
 
-These need your camera, microphone and screens. **Do test 1 first.** If something fails, note the step and any orange message.
+This is an early version (0.1). The automated tests pass with a **simulated** camera. Testing with real cameras, microphones and screens is still in progress, so make a short test recording before anything important.
 
-### 1. Pause and resume
+Found a problem? [Open an issue](https://github.com/Muhammad-Zain01/teleprompter-recorder/issues) and say what you did and what the app showed.
 
-1. Open **Record**. Press **Record**.
-2. Clap, talk for 10 seconds, and press **Pause**. The state should change to **Paused** and the button to a play icon, **Resume**.
-3. Wait 5 seconds, press **Resume**, clap, and talk for 15 seconds.
-4. Pause and resume four more times. Clap, then press the red stop button.
-5. Press **Play**. It must be one file, without the pauses, and each clap must match its picture.
-6. Also try: pause, then press the red stop button without resuming.
+## Development
 
-If pause fails, run this right after and share the output. It shows what macOS did:
+Built with SwiftUI, AppKit and AVFoundation, with no outside libraries. Open `TeleprompterRecorder.xcodeproj` in Xcode, choose **My Mac** and press <kbd>⌘</kbd> <kbd>R</kbd>. To run every check:
 
 ```bash
-/usr/bin/log show --last 5m --info --predicate 'subsystem == "com.teleprompterrecorder.mac"' --style compact
+sh scripts/check.sh
 ```
 
-### 1b. Cut and rename
-
-1. Record a take of about 15 seconds, counting out loud. Press the scissors.
-2. Cut out a few numbers in the middle, and move the end handle in. Play it. The removed part must be skipped.
-3. Press **Save**, then **Replace**. Play the take. The removed numbers must be gone, with sound in sync, also right after the cut. The old video is in the Trash.
-4. In a take's **⋯** menu, press **Rename…**. In Finder, the file in `takes/` has the new name.
-
-### 1c. Retake and start delay
-
-1. Record a take and mark it with the star. Press **Retake**, record something different, and stop. There must still be one take, with the star and the new video. The old video is in the Trash.
-2. Press **Retake**, then **Retake** again while recording. It must start over, and stopping must leave one take.
-3. In **Text**, pick **Moving text**, turn on **Start with the recording** and set **Wait before moving**. Record. The first line must stay still for that long.
-
-### 2. The saved video
-
-- Hold up some text. It must **not** be mirrored in the saved video.
-- No teleprompter or app buttons may appear in it.
-- Under **File details**, the size and frame rate should match what you picked.
-- Record once with **Lossless** audio. **File details** should show `lpcm`.
-
-### 3. Devices
-
-- In **Sound**, check the meter moves, then press **Record a 5-second test**.
-- If you have an external camera or mic, pick it and record. Check the file used it.
-- Unplug it while recording. The app should stop, keep the file and explain.
-- In **Camera**, open the floating preview. Drag it, resize it, change its shape, and lock it to the teleprompter.
-
-### 4. Teleprompter
-
-- Check it over another app in full screen.
-- In **Free** mode, drag it to your second screen and resize it. Unplug that screen. It should move to a screen you still have.
-- Try **Moving text**, change the speed while recording, and lower the opacity toward clear over a white app.
-- Put the pointer on the panel with another app in front. Scroll with the trackpad, then drag the scrollbar and both sliders. In **Free** mode, those drags must not move the panel, and dragging the words must still move it.
-- Lock click-through, click through it, then unlock with ⌃⌥⌘L.
-- With your code editor in front, try every shortcut.
-
-### 5. Safety
-
-- Press **⌘Q** while recording. It should ask first.
-- Record for 20 seconds, force quit with **⌥⌘Esc**, and reopen. The take should show as **Recovered**. Repeat while paused.
-- Turn camera access off in **System Settings → Privacy & Security → Camera** and reopen. The app should explain. Turn it on again.
-
-### 6. Long recording
-
-Free some disk space first, then record for 15 minutes and check sync at the start and end.
-
-## Automated tests
-
-Core rules (or press **⌘U** in Xcode):
-
-```bash
-swift test --package-path Packages/TeleprompterCore
-```
-
-Build from Terminal:
-
-```bash
-xcodebuild -project TeleprompterRecorder.xcodeproj -scheme TeleprompterRecorder -destination 'platform=macOS,arch=arm64' -derivedDataPath build build
-```
-
-Self-test of the whole app with a **simulated** camera (debug build only). It uses its own settings and the folder you give it, so your topics are not touched. Windows appear for about a minute. Results are in `selftest.log`.
-
-```bash
-open -n -W build/Build/Products/Debug/TeleprompterRecorder.app --args -SelfTest "$(mktemp -d)"
-```
-
-It has three parts that can run at the same time, each with its own folder: add `-SelfTestPart recording`, `-SelfTestPart windows` or `-SelfTestPart pictures`.
-
-Camera test with your **real** camera (debug build only). It opens and leaves the Record screen and floating preview 40 times, checks the live preview, and reports if the app freezes. It records and saves nothing, but the camera light comes on. Run it after changing camera or preview code:
-
-```bash
-open -n -W build/Build/Products/Debug/TeleprompterRecorder.app --args -CameraStressTest /tmp/camera-test.txt
-```
-
-## Signing (do this once)
-
-macOS ties camera and microphone permission to the app's signature. The project starts with **Sign to Run Locally**, so macOS may ask again after a rebuild. A free Apple ID gives you a stable signature.
-
-1. In Xcode, open **Settings → Accounts** (or **Apple Accounts**).
-2. Press **+** and sign in with your Apple ID. A **Personal Team** appears.
-3. Select that team, press **Manage Certificates**, then **+ → Apple Development**.
-4. In the project, select the **TeleprompterRecorder** target, then **Signing & Capabilities**.
-5. Tick **Automatically manage signing**, choose your Personal Team, and set **Signing Certificate** to **Development**.
-
-Do not change the bundle ID (`com.teleprompterrecorder.mac`). Changing it resets the app's permissions.
-
-## Code
-
-| Folder | What is in it |
-|---|---|
-| `App/DesignSystem/` | `Theme.swift` holds all colors, fonts and sizes. Shared controls are in `Components/` |
-| `App/Services/` | Camera, recording, topics, teleprompter movement, floating windows, shortcuts |
-| `App/Features/` | One folder for each screen |
-| `App/Resources/Assets.xcassets` | The app icon and the logo in the sidebar |
-| `Design/Logo/` | The three logo options from Codex, and the full-size icon |
-| `Packages/TeleprompterCore/` | File rules, saving, export and other logic with tests. No UI |
-
-In the app, code runs on the main thread unless marked otherwise (`MainActor` by default). The core package does not use that default.
+- [Product spec](spec.md): the end goal, what the app promises, and what comes next
+- [Process](process.md): the code standards and checks to follow before every commit
+- [Development guide](docs/development.md): code layout, all the tests, and signing
+- [Hands-on tests](docs/testing.md): what to check with a real camera
+- [Build plan](PLAN.md): feature IDs, file rules, choices and progress
