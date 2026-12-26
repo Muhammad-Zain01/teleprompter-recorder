@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs the checks in process.md. Run it before every commit and every review.
+# Runs the checks in docs/PROCESS.md. Run it before every commit and every review.
 #
 #     sh scripts/check.sh          everything, in about a minute (app windows appear)
 #     sh scripts/check.sh rules    only the quick code rules

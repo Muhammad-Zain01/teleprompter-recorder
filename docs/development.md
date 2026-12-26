@@ -2,7 +2,7 @@
 
 [← Back to the README](../README.md)
 
-Run all commands from the project folder. Follow [process.md](../process.md) for every change.
+Run all commands from the project folder. Follow [PROCESS.md](PROCESS.md) for every change.
 
 ## Code layout
 

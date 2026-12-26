@@ -1,7 +1,7 @@
 # Product spec
 
 What Teleprompter Recorder is, what we want it to become, and how we get there.
-How we work is in [process.md](process.md). How to use the app is in the [README](README.md).
+How we work is in [PROCESS.md](PROCESS.md). How to use the app is in the [README](../README.md).
 
 ## The end goal
 
@@ -11,7 +11,7 @@ You write your points, read them right beside the camera, record one short secti
 
 ## What it is
 
-A free Mac app that joins two tools people normally use separately: a **teleprompter** and a **camera recorder**. It works offline and keeps everything in normal folders on your Mac.
+A free, open-source Mac app that joins two tools people normally use separately: a **teleprompter** and a **camera recorder**. It works offline and keeps everything in normal folders on your Mac.
 
 **Who it is for:** people who talk to a camera alone, such as teachers, developers, course makers and creators.
 
@@ -57,7 +57,7 @@ If a new idea doesn't make one of these steps easier or safer, it doesn't belong
 | Export | Best takes as numbered files, always in a new folder |
 | Control | Global shortcuts that work while another app is in front |
 
-The exact file rules, limits and feature IDs are in [PLAN.md](PLAN.md).
+The exact file rules, limits and feature IDs are in [reference.md](reference.md).
 
 ## How we know we are there
 
@@ -67,12 +67,12 @@ The exact file rules, limits and feature IDs are in [PLAN.md](PLAN.md).
 - [ ] Unplugging the camera, a full disk or a crash never loses more than the last few seconds.
 - [ ] The app can be downloaded and opened on any supported Mac without a security warning.
 
-None of these is ticked yet. The features are built and pass the tests with a **simulated** camera, but the goals above need real cameras, microphones and people. The steps are in [docs/testing.md](docs/testing.md).
+None of these is ticked yet. The features are built and pass the tests with a **simulated** camera, but the goals above need real cameras, microphones and people. The steps are in [testing.md](testing.md).
 
 ## Where we go next
 
 1. **Prove it.** Finish the hands-on tests with real hardware, and fix what they show.
-2. **Share it.** Choose a license, get the app approved by Apple (notarized), and offer a ready-made download.
+2. **Share it.** Get the app approved by Apple (notarized), and offer a ready-made download.
 3. **Version 2.** Screen recording as a separate file, joining the best takes into one video, a cropped 9:16 export, and presentation clickers.
 4. **Version 3.** Text that follows your voice, automatic subtitles, and help with writing bullet points. These must still keep the promises above.
 

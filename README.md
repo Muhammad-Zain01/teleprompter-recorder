@@ -6,26 +6,33 @@
 
 **Read your script right next to the camera. Record one section at a time.**
 
-A free, offline teleprompter and video recorder for Mac.
+A free, open-source and offline teleprompter and video recorder for Mac.
 
 ![macOS 26+](https://img.shields.io/badge/macOS-26%2B-1f1f1f?style=flat-square&logo=apple&logoColor=white)
 ![Swift 6](https://img.shields.io/badge/Swift-6-f05138?style=flat-square&logo=swift&logoColor=white)
 ![Works offline](https://img.shields.io/badge/works-offline-3d8b5f?style=flat-square)
 ![No outside libraries](https://img.shields.io/badge/outside_libraries-none-e9a845?style=flat-square)
+[![MIT license](https://img.shields.io/badge/license-MIT-4a6fa5?style=flat-square)](LICENSE)
 
-[Features](#features) · [Install](#install) · [Your first video](#your-first-video) · [Shortcuts](#shortcuts) · [Development](#development)
+[Demo](#see-it-work) · [Features](#features) · [Install](#install) · [Your first video](#your-first-video) · [Shortcuts](#shortcuts) · [Development](#development)
 
 <br>
 
 <img src="docs/images/hero.jpg" alt="The teleprompter at the top of the screen, above the Record screen with its takes">
 
-<sub>Real screens, with the app's mascot in place of a camera picture.</sub>
+<sub>All pictures and the demo show the real app, with its mascot in place of a camera picture.</sub>
 
 </div>
 
 ## Why
 
 Reading notes next to your screen makes your eyes wander, and one mistake can ruin a long recording. This app puts your words beside the camera and splits the video into short sections. Record each one until you like it, then export the best takes as numbered files, ready for your video editor.
+
+## See it work
+
+<div align="center">
+<img src="docs/images/demo.gif" width="860" alt="A 28 second demo: an outline, a countdown, the teleprompter waiting and then moving, a retake, and starring the best take">
+</div>
 
 ## Features
 
@@ -195,8 +202,14 @@ Built with SwiftUI, AppKit and AVFoundation, with no outside libraries. Open `Te
 sh scripts/check.sh
 ```
 
-- [Product spec](spec.md): the end goal, what the app promises, and what comes next
-- [Process](process.md): the code standards and checks to follow before every commit
+Before you change anything, read [AGENTS.md](AGENTS.md). It is short and points to the rest:
+
+- [Product spec](docs/SPEC.md): the end goal, what the app promises, and what comes next
+- [Process](docs/PROCESS.md): the code standards, and the checks before every commit
 - [Development guide](docs/development.md): code layout, all the tests, and signing
 - [Hands-on tests](docs/testing.md): what to check with a real camera
-- [Build plan](PLAN.md): feature IDs, file rules, choices and progress
+- [Reference](docs/reference.md): feature IDs, file safety rules and known limits
+
+## License
+
+[MIT](LICENSE). You may use, change and share it, as long as you keep the copyright notice.

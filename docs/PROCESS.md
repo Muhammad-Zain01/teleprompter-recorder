@@ -2,11 +2,11 @@
 
 How we work on this project. **Read this before changing anything, and follow it before every commit and every review.** It applies to people and to AI assistants.
 
-What we are building and why is in [spec.md](spec.md).
+What we are building and why is in [SPEC.md](SPEC.md).
 
 ## Every time
 
-1. **Before you start:** check that the change fits [spec.md](spec.md), and look for code that already does it.
+1. **Before you start:** check that the change fits [SPEC.md](SPEC.md), and look for code that already does it.
 2. **While you work:** make one change at a time, and follow the standards below.
 3. **Before you commit or review:** run this and fix everything it reports.
 
@@ -86,19 +86,19 @@ Before writing something new, look here first:
 - **New rule in the core:** add a test for the normal case, the edge cases and the failure.
 - **New behavior in the app:** add a check to `App/AppShell/SelfTest.swift`, and a picture if there is a new screen or state.
 - **Bug:** first write a test that fails because of it, then fix it.
-- **Camera, microphone, screens or shortcuts:** the simulated camera proves nothing about real hardware. Also do the steps in [docs/testing.md](docs/testing.md).
+- **Camera, microphone, screens or shortcuts:** the simulated camera proves nothing about real hardware. Also do the steps in [testing.md](testing.md).
 - **Always say what was tested and what was not.** A build that works doesn't prove that recording works.
 
 ## Review list
 
 - [ ] `sh scripts/check.sh` passes.
-- [ ] The change does one thing, and it fits [spec.md](spec.md).
+- [ ] The change does one thing, and it fits [SPEC.md](SPEC.md).
 - [ ] No recording can be lost, also when it fails halfway.
 - [ ] Every error reaches the user in plain words.
 - [ ] Nothing is written twice, and nothing unused is left behind.
 - [ ] New behavior has a test or a self-test check.
 - [ ] Changed screens were looked at, also in the small window.
-- [ ] The README, `spec.md` and `PLAN.md` are still true.
+- [ ] The README and the files in `docs/` are still true.
 - [ ] What was not tested is written down.
 
 ## Commits
@@ -111,4 +111,4 @@ Before writing something new, look here first:
 
 ## When something isn't possible
 
-Say so, explain why, and suggest another way before changing the plan. Use feature IDs from [PLAN.md](PLAN.md) when you report progress.
+Say so, explain why, and suggest another way before changing the plan. Use the feature IDs from [reference.md](reference.md) when you report progress.
